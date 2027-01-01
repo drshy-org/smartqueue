@@ -29,7 +29,9 @@ would be a failure. None has been found. In the three hours, the record of one o
 ## What the tests cover
 
 They have run on one Mac with Apple silicon, 64 GB and macOS 27.2, in December 2026.
-Not covered yet:
+The automatic tests have passed on a rented Mac in the cloud with macOS 15 as well,
+without the four that need a real GPU or read how busy the machine is. Not covered
+yet:
 
 - everyday work over a longer time. Real GPU jobs have run for about a quarter of an
   hour, alone and together, see [the numbers](../bench/README.md#with-real-gpu-jobs);
@@ -38,11 +40,11 @@ Not covered yet:
   made-up restart and with everything ended at once;
 - memory that really runs out. The pressure is simulated;
 - jobs that run in `tmux`, in containers or inside another app;
-- everything else on other Macs and other versions of macOS. Only this has been
-  tried there, on rented Macs with macOS 26 and 15 that had never seen it:
-  installing it with Homebrew and with the one command, `setup`, two small jobs,
-  the tools over MCP, and removing it without a trace. The copy for macOS 15 came
-  from the other Mac. macOS 14 has not been tried;
+- the experiments on other Macs and other versions of macOS. Besides the automatic
+  tests only this has been tried there, on rented Macs with macOS 26 and 15 that had
+  never seen it: installing it with Homebrew and with the one command, `setup`, two
+  small jobs, the tools over MCP, and removing it without a trace. The copy for
+  macOS 15 came from the other Mac. macOS 14 has not been tried;
 - a copy that a browser has downloaded. The program is not signed by an Apple
   developer, and macOS refuses it then. `curl` and Homebrew do not mark what they
   download as coming from the internet, so that runs;

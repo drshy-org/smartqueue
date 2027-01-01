@@ -11,7 +11,6 @@ keywords = ["queue", "jobs", "scheduler", "macos", "mcp"]
 categories = ["command-line-utilities", "os::macos-apis"]
 # Only what it is built from. The tests, the experiments and the pictures stay here.
 include = ["/src", "/build.rs", "/README.md", "/CHANGELOG.md", "/LICENSE"]
-publish = false
 
 [package.metadata.docs.rs]
 targets = ["aarch64-apple-darwin"]
