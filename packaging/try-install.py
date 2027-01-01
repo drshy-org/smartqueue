@@ -17,6 +17,7 @@ import os
 import pathlib
 import platform
 import pwd
+import shlex
 import shutil
 import subprocess
 import sys
@@ -33,10 +34,22 @@ TOOLS = {"submit", "status", "list", "wait", "cancel", "retry", "logs", "machine
 
 def run(*command, ends=0, limit=300, **more):
     """What it says, if it ends as it should."""
-    done = subprocess.run([str(part) for part in command], text=True, capture_output=True, timeout=limit, **more)
+    more = {"stdout": subprocess.PIPE, "stderr": subprocess.PIPE, **more}
+    done = subprocess.run([str(part) for part in command], text=True, timeout=limit, **more)
     if done.returncode != ends:
-        sys.exit(f"FAILED: {command} ended with {done.returncode}, not {ends}\n{done.stdout}\n{done.stderr}")
+        sys.exit(f"FAILED: {command} ended with {done.returncode}, not {ends}\n{done.stdout}\n{done.stderr or ''}")
     return done.stdout
+
+
+def show(*command, **more):
+    """The same, and whoever reads the log sees what somebody at the keyboard would see."""
+    names = {str(HOME / ".local/bin/smartqueue"): "~/.local/bin/smartqueue", shutil.which("smartqueue"): "smartqueue"}
+    words = [names.get(str(part), str(part)) for part in command]
+    line = " ".join(word if word in names.values() else shlex.quote(word) for word in words)
+    print("$ " + (words[2] if words[:2] == ["/bin/sh", "-c"] else line))
+    said = run(*command, stderr=subprocess.STDOUT, **more)
+    print("".join(f"    {line}\n" for line in said.splitlines()), end="", flush=True)
+    return said
 
 
 def check(fine, what):
@@ -77,16 +90,21 @@ def tools(program):
 
 
 def use(program):
-    print("  " + run(program, "version").strip())
-    run(program, "setup")
+    show(program, "version")
+    show(program, "setup")
     check(running(program), "`setup` has started it")
     for code in (0, 3):
         job = json.loads(run(program, "submit", "--mem", "0.05", "--can-stop", "yes", "--gpu", "no", "--json", "--",
                              "/bin/sh", "-c", f"echo it has run; exit {code}"))["job"]
         run(program, "wait", job, "--timeout", "180", ends=code)
         check("it has run" in run(program, "logs", job), f"a job that ends with {code} says so, and its output is there")
+    said = show(program, "submit", "--mem", "0.1", "--gpu", "no", "--can-stop", "yes", "--", "/bin/sh", "-c", "sleep 3; echo done")
+    job = said.split()[1].rstrip(":")
+    show(program, "wait", job, "--timeout", "180")
+    show(program, "logs", job)
+    show(program, "status")
     check(tools(program) == TOOLS, "other programs see its eight tools over MCP")
-    run(program, "uninstall", "--yes")
+    show(program, "uninstall", "--yes")
     check(not running(program), "`uninstall` has ended it")
 
 
@@ -98,18 +116,18 @@ def brew(dist):
         folder = pathlib.Path(run("brew", "--repository", tap).strip()) / "Formula"
         folder.mkdir(exist_ok=True)
         shutil.copy(dist / "smartqueue.rb", folder)
-    print(run("brew", "install", f"{tap}/smartqueue", limit=600).strip())
+    show("brew", "install", f"{tap}/smartqueue", limit=600)
     run("brew", "test", f"{tap}/smartqueue")
     program = pathlib.Path(run("brew", "--prefix").strip()) / "bin/smartqueue"
     use(program)
     check(program.exists(), "`uninstall` leaves to Homebrew what Homebrew has installed")
-    run("brew", "uninstall", f"{tap}/smartqueue")
-    run("brew", "untap", tap)
+    show("brew", "uninstall", f"{tap}/smartqueue")
+    show("brew", "untap", tap)
 
 
 def script(dist):
     """The one command, as the README has it."""
-    print(run("/bin/sh", "-c", f"curl -fsSL {f'http://127.0.0.1:{PORT}' if dist else REAL}/install.sh | sh").strip())
+    show("/bin/sh", "-c", f"curl -fsSL {f'http://127.0.0.1:{PORT}' if dist else REAL}/install.sh | sh")
     program = HOME / ".local/bin/smartqueue"
     use(program)
     check(not program.exists(), "`uninstall` has removed the command as well")
