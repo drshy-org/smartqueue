@@ -243,7 +243,7 @@ fn the_overview_names_the_order_and_who_was_passed_over() {
 fn an_empty_copy_of_the_settings_is_noticed() {
     let mut daemon = Daemon::new("blank");
     let config = daemon.folder.join("home/config.toml");
-    fs::write(&config, format!("{}reserve = 12\n", common::CONFIG)).unwrap();
+    fs::write(&config, format!("{}reserve = \"25%\"\n", common::CONFIG)).unwrap();
     assert_eq!(daemon.ask(&["reload"]).0, 0);
     daemon.crash();
     fs::write(daemon.folder.join("home/config.applied.toml"), "").unwrap();

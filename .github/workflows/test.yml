@@ -27,7 +27,7 @@ jobs:
         run: cargo +1.89 build --workspace --locked
       # A Mac in the cloud has no GPU of its own.
       - run: >
-          cargo +stable test --workspace --locked --
+          cargo +stable test --workspace --locked --no-fail-fast --
           --skip a_child_reads_the_limit
           --skip the_limit_of_this_machine_makes_sense
           --skip the_load_of_this_machine_makes_sense

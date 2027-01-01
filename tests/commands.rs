@@ -150,10 +150,12 @@ fn settings_count_after_a_reload_and_survive_a_restart() {
     let before = fs::read_to_string(&file).unwrap();
     let reserve = |daemon: &Daemon| number(&daemon.ask(&["machine"]).1["reserve_gb"]);
     let usual = reserve(&daemon);
+    // In parts of the memory, so that it fits every Mac.
+    let quarter = number(&daemon.ask(&["machine"]).1["total_gb"]) / 4.0;
 
     fs::write(
         &file,
-        format!("{before}reserve = 12\norder = [\"turns\"]\n"),
+        format!("{before}reserve = \"25%\"\norder = [\"turns\"]\n"),
     )
     .unwrap();
     let (_, machine) = daemon.ask(&["machine"]);
@@ -166,10 +168,10 @@ fn settings_count_after_a_reload_and_survive_a_restart() {
         "nobody said reload"
     );
     assert_eq!(daemon.ask(&["reload"]).0, 0);
-    assert!((reserve(&daemon) - 12.0).abs() < 0.01);
+    assert!((reserve(&daemon) - quarter).abs() < 0.01);
 
     // Everything or nothing.
-    fs::write(&file, format!("{before}reserve = 13\ngpu_slots = 0\n")).unwrap();
+    fs::write(&file, format!("{before}reserve = \"30%\"\ngpu_slots = 0\n")).unwrap();
     let (code, answer) = daemon.ask(&["reload"]);
     assert_eq!(
         (code, &answer["code"]),
@@ -181,7 +183,7 @@ fn settings_count_after_a_reload_and_survive_a_restart() {
     daemon.crash();
     daemon.start();
     let (_, machine) = daemon.ask(&["machine"]);
-    assert!((number(&machine["reserve_gb"]) - 12.0).abs() < 0.01);
+    assert!((number(&machine["reserve_gb"]) - quarter).abs() < 0.01);
     assert_eq!(
         machine["config"],
         json!({"order": ["turns"], "changed": true})
