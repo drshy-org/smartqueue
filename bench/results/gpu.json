@@ -1,0 +1,1519 @@
+{
+ "program_sha256": "1d52ecb225e3d46bcb3820738570e1e522554fb6d62bcc684eaf42f22adcc59f",
+ "machine": {
+  "chip": "Apple M5 Max",
+  "memory_gb": 64,
+  "macos": "27.2"
+ },
+ "runs": [
+  {
+   "experiment": "gpu-installed",
+   "commit": "pre-release build",
+   "checks": 12,
+   "failed": [
+    "came to its end: Trouble('no further part after a failure')",
+    "one: it has given the memory back before it ended"
+   ],
+   "results": {
+    "one": {
+     "machine_had_less_mb": 3312,
+     "jobs": [
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3193,
+       "scheduler_mb": 3193,
+       "most_off_mb": 1,
+       "end_mb": 1481,
+       "steps_per_s": 2181.4,
+       "gpu_busy_share": 0.182,
+       "longest_piece_ms": 10.2
+      }
+     ]
+    },
+    "machine": {
+     "one": [
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 34.76,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.055,
+       "screen": 0.0,
+       "available_gb": 32.17,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.169,
+       "screen": 0.0,
+       "available_gb": 31.59,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 31.58,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.224,
+       "screen": 0.0,
+       "available_gb": 31.13,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.211,
+       "screen": 0.0,
+       "available_gb": 31.1,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 30.75,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.217,
+       "screen": 0.0,
+       "available_gb": 31.3,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.217,
+       "screen": 0.0,
+       "available_gb": 31.09,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.21,
+       "screen": 0.0,
+       "available_gb": 30.85,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.222,
+       "screen": 0.0,
+       "available_gb": 31.35,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.211,
+       "screen": 0.0,
+       "available_gb": 31.55,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.217,
+       "screen": 0.0,
+       "available_gb": 31.34,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 31.56,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.21,
+       "screen": 0.0,
+       "available_gb": 31.49,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.219,
+       "screen": 0.0,
+       "available_gb": 31.69,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 31.59,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.216,
+       "screen": 0.0,
+       "available_gb": 31.6,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.208,
+       "screen": 0.0,
+       "available_gb": 31.59,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.216,
+       "screen": 0.0,
+       "available_gb": 31.53,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 31.42,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.209,
+       "screen": 0.0,
+       "available_gb": 31.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.216,
+       "screen": 0.0,
+       "available_gb": 31.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.216,
+       "screen": 0.0,
+       "available_gb": 31.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.21,
+       "screen": 0.0,
+       "available_gb": 31.45,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.217,
+       "screen": 0.0,
+       "available_gb": 31.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.217,
+       "screen": 0.0,
+       "available_gb": 31.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.217,
+       "screen": 0.0,
+       "available_gb": 31.44,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.223,
+       "screen": 0.0,
+       "available_gb": 31.42,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.169,
+       "screen": 0.0,
+       "available_gb": 31.16,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.037,
+       "screen": 0.0,
+       "available_gb": 31.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 33.13,
+       "swap_mb": 0.0,
+       "pressure": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "gpu-installed",
+   "commit": "pre-release build",
+   "checks": 65,
+   "failed": [
+    "third: it has given the memory back before it ended"
+   ],
+   "results": {
+    "two": {
+     "machine_had_less_mb": 6405,
+     "jobs": [
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3192,
+       "scheduler_mb": 3193,
+       "most_off_mb": 1,
+       "end_mb": 8,
+       "steps_per_s": 3000.5,
+       "gpu_busy_share": 0.162,
+       "longest_piece_ms": 16.7
+      },
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3191,
+       "scheduler_mb": 3191,
+       "most_off_mb": 1,
+       "end_mb": 7,
+       "steps_per_s": 3002.4,
+       "gpu_busy_share": 0.163,
+       "longest_piece_ms": 16.5
+      }
+     ]
+    },
+    "machine": {
+     "two": [
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 33.61,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.096,
+       "screen": 0.0,
+       "available_gb": 29.2,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.211,
+       "screen": 0.0,
+       "available_gb": 27.36,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.375,
+       "screen": 0.0,
+       "available_gb": 28.48,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.371,
+       "screen": 0.0,
+       "available_gb": 28.13,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.312,
+       "screen": 0.0,
+       "available_gb": 28.33,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.352,
+       "screen": 0.0,
+       "available_gb": 28.24,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.313,
+       "screen": 0.0,
+       "available_gb": 28.28,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.29,
+       "screen": 0.0,
+       "available_gb": 28.34,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.319,
+       "screen": 0.0,
+       "available_gb": 27.35,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.179,
+       "screen": 0.0,
+       "available_gb": 28.15,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.314,
+       "screen": 0.0,
+       "available_gb": 28.27,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.34,
+       "screen": 0.0,
+       "available_gb": 28.22,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.297,
+       "screen": 0.0,
+       "available_gb": 28.37,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.307,
+       "screen": 0.0,
+       "available_gb": 28.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.302,
+       "screen": 0.0,
+       "available_gb": 28.35,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.336,
+       "screen": 0.0,
+       "available_gb": 28.26,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.291,
+       "screen": 0.0,
+       "available_gb": 28.27,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.283,
+       "screen": 0.0,
+       "available_gb": 28.27,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.195,
+       "screen": 0.0,
+       "available_gb": 26.16,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.289,
+       "screen": 0.0,
+       "available_gb": 28.24,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.355,
+       "screen": 0.0,
+       "available_gb": 27.26,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.563,
+       "own": 0.138,
+       "screen": 0.0,
+       "available_gb": 25.96,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.263,
+       "screen": 0.0,
+       "available_gb": 28.28,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.258,
+       "screen": 0.0,
+       "available_gb": 28.01,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.349,
+       "screen": 0.0,
+       "available_gb": 28.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.237,
+       "screen": 0.0,
+       "available_gb": 28.18,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.302,
+       "screen": 0.0,
+       "available_gb": 26.9,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.343,
+       "screen": 0.0,
+       "available_gb": 28.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.25,
+       "screen": 0.0,
+       "available_gb": 27.96,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.057,
+       "screen": 0.0,
+       "available_gb": 28.19,
+       "swap_mb": 0.0,
+       "pressure": 1
+      }
+     ],
+     "third": [
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 31.89,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.124,
+       "screen": 0.0,
+       "available_gb": 28.19,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.292,
+       "screen": 0.0,
+       "available_gb": 28.19,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.29,
+       "screen": 0.0,
+       "available_gb": 27.98,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.342,
+       "screen": 0.0,
+       "available_gb": 28.18,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.303,
+       "screen": 0.0,
+       "available_gb": 28.2,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.268,
+       "screen": 0.0,
+       "available_gb": 28.2,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.32,
+       "screen": 0.0,
+       "available_gb": 28.2,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.005,
+       "own": 0.362,
+       "screen": 0.0,
+       "available_gb": 27.74,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.323,
+       "screen": 0.0,
+       "available_gb": 27.94,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.285,
+       "screen": 0.0,
+       "available_gb": 27.98,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.32,
+       "screen": 0.0,
+       "available_gb": 28.15,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.321,
+       "screen": 0.0,
+       "available_gb": 28.13,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.334,
+       "screen": 0.0,
+       "available_gb": 27.92,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.343,
+       "screen": 0.0,
+       "available_gb": 28.12,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.361,
+       "screen": 0.0,
+       "available_gb": 28.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.247,
+       "screen": 0.0,
+       "available_gb": 28.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.326,
+       "screen": 0.0,
+       "available_gb": 28.13,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.337,
+       "screen": 0.0,
+       "available_gb": 27.92,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.332,
+       "screen": 0.0,
+       "available_gb": 28.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.321,
+       "screen": 0.0,
+       "available_gb": 28.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.282,
+       "screen": 0.0,
+       "available_gb": 33.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.254,
+       "screen": 0.0,
+       "available_gb": 33.14,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.311,
+       "screen": 0.0,
+       "available_gb": 32.91,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.24,
+       "screen": 0.0,
+       "available_gb": 33.13,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.248,
+       "screen": 0.0,
+       "available_gb": 33.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.315,
+       "screen": 0.0,
+       "available_gb": 33.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.28,
+       "screen": 0.0,
+       "available_gb": 33.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.319,
+       "screen": 0.0,
+       "available_gb": 33.08,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.196,
+       "screen": 0.0,
+       "available_gb": 33.2,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 37.29,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 38.8,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.05,
+       "screen": 0.0,
+       "available_gb": 37.11,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.138,
+       "screen": 0.0,
+       "available_gb": 36.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.201,
+       "screen": 0.0,
+       "available_gb": 36.41,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.206,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.2,
+       "screen": 0.0,
+       "available_gb": 36.42,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.211,
+       "screen": 0.0,
+       "available_gb": 36.42,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.204,
+       "screen": 0.0,
+       "available_gb": 36.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.206,
+       "screen": 0.0,
+       "available_gb": 36.41,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.203,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.206,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.194,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.197,
+       "screen": 0.0,
+       "available_gb": 36.19,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.207,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.202,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.2,
+       "screen": 0.0,
+       "available_gb": 36.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.207,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.207,
+       "screen": 0.0,
+       "available_gb": 36.42,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.076,
+       "screen": 0.0,
+       "available_gb": 36.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 38.43,
+       "swap_mb": 0.0,
+       "pressure": 1
+      }
+     ],
+     "cancel": [
+      {
+       "others": 0.002,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 37.3,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.104,
+       "screen": 0.0,
+       "available_gb": 32.9,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.251,
+       "screen": 0.0,
+       "available_gb": 33.09,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.337,
+       "screen": 0.0,
+       "available_gb": 33.09,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.303,
+       "screen": 0.0,
+       "available_gb": 33.09,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.349,
+       "screen": 0.0,
+       "available_gb": 32.86,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.379,
+       "screen": 0.0,
+       "available_gb": 33.08,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.278,
+       "screen": 0.0,
+       "available_gb": 33.1,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.306,
+       "screen": 0.0,
+       "available_gb": 32.86,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.235,
+       "screen": 0.0,
+       "available_gb": 33.08,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.003,
+       "own": 0.204,
+       "screen": 0.0,
+       "available_gb": 35.77,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.2,
+       "screen": 0.0,
+       "available_gb": 36.01,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.207,
+       "screen": 0.0,
+       "available_gb": 36.22,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.209,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.207,
+       "screen": 0.0,
+       "available_gb": 36.01,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.205,
+       "screen": 0.0,
+       "available_gb": 36.2,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 36.22,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.2,
+       "screen": 0.0,
+       "available_gb": 36.22,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.201,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.198,
+       "screen": 0.0,
+       "available_gb": 35.99,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.206,
+       "screen": 0.0,
+       "available_gb": 35.95,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.195,
+       "screen": 0.0,
+       "available_gb": 35.75,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.218,
+       "screen": 0.0,
+       "available_gb": 35.66,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.212,
+       "screen": 0.0,
+       "available_gb": 35.41,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.205,
+       "screen": 0.0,
+       "available_gb": 35.12,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.201,
+       "screen": 0.0,
+       "available_gb": 36.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.201,
+       "screen": 0.0,
+       "available_gb": 36.22,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.216,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.206,
+       "screen": 0.0,
+       "available_gb": 36.01,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.2,
+       "screen": 0.0,
+       "available_gb": 36.21,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.203,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.205,
+       "screen": 0.0,
+       "available_gb": 36.22,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.197,
+       "screen": 0.0,
+       "available_gb": 36.18,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.157,
+       "screen": 0.0,
+       "available_gb": 34.65,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.206,
+       "screen": 0.0,
+       "available_gb": 35.79,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.36,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.193,
+       "screen": 0.0,
+       "available_gb": 35.35,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.201,
+       "screen": 0.0,
+       "available_gb": 36.44,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.001,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.208,
+       "screen": 0.0,
+       "available_gb": 36.44,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.207,
+       "screen": 0.0,
+       "available_gb": 36.45,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.204,
+       "screen": 0.0,
+       "available_gb": 36.46,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.201,
+       "screen": 0.0,
+       "available_gb": 36.45,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0.2,
+       "screen": 0.0,
+       "available_gb": 36.23,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.199,
+       "screen": 0.0,
+       "available_gb": 36.45,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.198,
+       "screen": 0.0,
+       "available_gb": 36.44,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.0,
+       "own": 0.194,
+       "screen": 0.0,
+       "available_gb": 35.8,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.153,
+       "own": 0.024,
+       "screen": 0.0,
+       "available_gb": 34.62,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      {
+       "others": 0.002,
+       "own": 0,
+       "screen": 0.0,
+       "available_gb": 39.34,
+       "swap_mb": 0.0,
+       "pressure": 1
+      }
+     ]
+    },
+    "third": {
+     "said": [
+      "queued: waiting to start: 2 GPU jobs run already, and that is the limit"
+     ],
+     "began_after_s": 0.08,
+     "jobs": [
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3192,
+       "scheduler_mb": 3193,
+       "most_off_mb": 1,
+       "end_mb": 904,
+       "steps_per_s": 2269.0,
+       "gpu_busy_share": 0.161,
+       "longest_piece_ms": 16.4
+      },
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3191,
+       "scheduler_mb": 3191,
+       "most_off_mb": 0,
+       "end_mb": 6,
+       "steps_per_s": 2299.7,
+       "gpu_busy_share": 0.162,
+       "longest_piece_ms": 16.6
+      },
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3192,
+       "scheduler_mb": 3193,
+       "most_off_mb": 1,
+       "end_mb": 1160,
+       "steps_per_s": 1873.1,
+       "gpu_busy_share": 0.16,
+       "longest_piece_ms": 6.2
+      },
+      {
+       "gpu_mb": 3072,
+       "macos_mb": 3192,
+       "scheduler_mb": 3193,
+       "most_off_mb": 1,
+       "end_mb": 1160,
+       "steps_per_s": 1873.1,
+       "gpu_busy_share": 0.16,
+       "longest_piece_ms": 6.2
+      }
+     ]
+    },
+    "cancel": {
+     "gone_after_s": 1.38,
+     "memory_back_after_s": 1.37,
+     "readings": {
+      "before": {
+       "available_mb": 33889,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      "just after": {
+       "available_mb": 37078,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      "10 s later": {
+       "available_mb": 37102,
+       "swap_mb": 0.0,
+       "pressure": 1
+      },
+      "30 s later": {
+       "available_mb": 37221,
+       "swap_mb": 0.0,
+       "pressure": 1
+      }
+     },
+     "jobs": [
+      {
+       "gpu_mb": 3072.0,
+       "macos_mb": 3192.0,
+       "scheduler_mb": 3193.0,
+       "most_off_mb": 1,
+       "end_mb": 200,
+       "steps_per_s": 1725.2,
+       "gpu_busy_share": 0.131,
+       "longest_piece_ms": 16.2
+      },
+      {
+       "gpu_mb": 3072.0,
+       "macos_mb": 3191.0,
+       "scheduler_mb": 3191.0,
+       "most_off_mb": 0,
+       "end_mb": 7,
+       "steps_per_s": 2110.4,
+       "gpu_busy_share": 0.172,
+       "longest_piece_ms": 18.6
+      }
+     ]
+    },
+    "slower": [
+     -0.375,
+     -0.376
+    ]
+   }
+  }
+ ]
+}

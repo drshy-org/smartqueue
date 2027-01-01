@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" role="img" aria-label="不排队：四个吃内存的任务同时开跑，加上系统和其他应用要 41 GB，而这台 Mac 只有 32 GB。用 SmartQueue：两个在跑，两个排队，内存一够就自动开始。同时显示 CPU 和 GPU 的实时负载。">
+  <style>
+    /* The light and the dark file differ only in the next line. */
+    svg{--ink:#1a1e24;--dim:#59636e;--line:#c4ccd5;--box:#f4f6f8;--apps:#dde2e8;--hatch:#b9c2cc;--red:#cf222e;--redbg:#ffebe9;--bg:#ffffff}
+    svg{--blue:#3d84f5;--amber:#e49c00;--pink:#e06fb0;--green:#17a77a}
+    text{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-size:16px;fill:var(--ink)}
+    .h{font-size:21px;font-weight:700} .b{font-weight:600} .t{font-size:18px} .d{fill:var(--dim)} .r{fill:var(--red)} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:14px}
+    .on{fill:#101317} .s{font-size:15px}
+    .blue{fill:var(--blue)} .amber{fill:var(--amber)} .pink{fill:var(--pink)} .green{fill:var(--green)} .apps{fill:var(--apps)}
+    .box{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+    .wall{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round} .floor{stroke:var(--line);stroke-width:2.5;stroke-linecap:round}
+    .a{fill:none;stroke:var(--dim);stroke-width:2;marker-end:url(#a)}
+    @keyframes build{0.00%{transform:translate(758px,336px);opacity:1} 2.50%{transform:translate(758px,336px);opacity:0} 2.81%{transform:translate(350px,400px);opacity:0} 8.12%{transform:translate(350px,400px);opacity:0} 11.25%{transform:translate(350px,400px);opacity:1} 30.00%{transform:translate(350px,400px);opacity:1} 33.12%{transform:translate(532px,400px);opacity:1} 52.81%{transform:translate(532px,400px);opacity:1} 55.31%{transform:translate(602px,134px);opacity:1} 56.88%{transform:translate(758px,134px);opacity:1} 59.38%{transform:translate(758px,288px);opacity:1} 77.50%{transform:translate(758px,288px);opacity:1} 79.69%{transform:translate(758px,336px);opacity:1} 100.00%{transform:translate(758px,336px);opacity:1}}
+    @keyframes tests{0.00%{transform:translate(758px,336px);opacity:1} 2.50%{transform:translate(758px,336px);opacity:0} 2.81%{transform:translate(350px,400px);opacity:0} 8.12%{transform:translate(350px,400px);opacity:0} 11.25%{transform:translate(350px,400px);opacity:1} 30.00%{transform:translate(350px,400px);opacity:1} 33.12%{transform:translate(532px,400px);opacity:1} 52.81%{transform:translate(532px,400px);opacity:1} 55.31%{transform:translate(602px,134px);opacity:1} 56.88%{transform:translate(758px,134px);opacity:1} 59.38%{transform:translate(758px,256px);opacity:1} 77.50%{transform:translate(758px,256px);opacity:1} 79.69%{transform:translate(758px,336px);opacity:1} 100.00%{transform:translate(758px,336px);opacity:1}}
+    @keyframes model{0.00%{transform:translate(758px,336px);opacity:1} 2.50%{transform:translate(758px,336px);opacity:0} 2.81%{transform:translate(350px,400px);opacity:0} 8.12%{transform:translate(350px,400px);opacity:0} 11.25%{transform:translate(350px,400px);opacity:1} 30.00%{transform:translate(350px,400px);opacity:1} 33.12%{transform:translate(532px,400px);opacity:1} 52.81%{transform:translate(532px,400px);opacity:1} 55.31%{transform:translate(602px,134px);opacity:1} 56.88%{transform:translate(758px,134px);opacity:1} 59.38%{transform:translate(758px,296px);opacity:1} 77.50%{transform:translate(758px,296px);opacity:1} 79.69%{transform:translate(758px,336px);opacity:1} 100.00%{transform:translate(758px,336px);opacity:1}}
+    @keyframes export{0.00%{transform:translate(758px,336px);opacity:1} 2.50%{transform:translate(758px,336px);opacity:0} 2.81%{transform:translate(350px,400px);opacity:0} 8.12%{transform:translate(350px,400px);opacity:0} 11.25%{transform:translate(350px,400px);opacity:1} 30.00%{transform:translate(350px,400px);opacity:1} 33.12%{transform:translate(532px,400px);opacity:1} 52.81%{transform:translate(532px,400px);opacity:1} 55.31%{transform:translate(602px,134px);opacity:1} 56.88%{transform:translate(758px,134px);opacity:1} 59.38%{transform:translate(758px,240px);opacity:1} 77.50%{transform:translate(758px,240px);opacity:1} 79.69%{transform:translate(758px,336px);opacity:1} 100.00%{transform:translate(758px,336px);opacity:1}}
+    @keyframes note{0%{opacity:0} 8%{opacity:0} 10%{opacity:1} 25%{opacity:1} 26%{opacity:0} 100%{opacity:0}}
+    @keyframes ok{0%{opacity:1} 3%{opacity:0} 94%{opacity:0} 96%{opacity:1} 100%{opacity:1}}
+    @keyframes pct{0%{opacity:0} 6%{opacity:0} 8%{opacity:1} 31%{opacity:1} 33%{opacity:0} 100%{opacity:0}}
+    @keyframes cpu{0%{transform:scaleX(0.63)} 8%{transform:scaleX(0.78)} 25%{transform:scaleX(0.78)} 33%{transform:scaleX(0.41)} 50%{transform:scaleX(0.41)} 58%{transform:scaleX(0.28)} 75%{transform:scaleX(0.28)} 83%{transform:scaleX(0.63)} 100%{transform:scaleX(0.63)}}
+    #cpu{animation:cpu 16s ease-in-out -1.7s infinite}
+    @keyframes gpu{0%{transform:scaleX(0.05)} 8%{transform:scaleX(0.06)} 25%{transform:scaleX(0.06)} 33%{transform:scaleX(0.72)} 50%{transform:scaleX(0.72)} 58%{transform:scaleX(0.74)} 75%{transform:scaleX(0.74)} 83%{transform:scaleX(0.05)} 100%{transform:scaleX(0.05)}}
+    #gpu{animation:gpu 16s ease-in-out -1.7s infinite}
+    .p{animation:pct 16s linear infinite} .p1{animation-delay:-1.7s} .p2{animation-delay:-13.7s} .p3{animation-delay:-9.7s} .p4{animation-delay:-5.7s}
+    .job{animation:16s ease-in-out infinite} .n{animation:note 16s linear infinite} .ok{animation:ok 16s linear infinite}
+    #build{animation-name:build} #build,#build .ok{animation-delay:-13.7s} #tests{animation-name:tests} #tests,#tests .ok{animation-delay:-9.7s} #model{animation-name:model} #model,#model .ok{animation-delay:-5.7s} #export{animation-name:export} #export,#export .ok{animation-delay:-1.7s}
+    #n1{animation-delay:-1.7s} #n2{animation-delay:-13.7s} #n3{animation-delay:-9.7s} #n4{animation-delay:-5.7s}
+    @media (prefers-reduced-motion:reduce){.job,.n,.ok,.p,#cpu,#gpu{animation:none}}
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--hatch)" stroke-width="2"/></pattern>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="var(--dim)"/></marker>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
+  </defs>
+
+  <!-- left: everything at once -->
+  <text class="h" x="24" y="30">一起全开</text>
+  <rect x="24" y="65" width="188" height="79" rx="8" fill="var(--redbg)"/>
+  <g transform="translate(32 400)"><rect class="apps" y="-62.5" width="172" height="61" rx="6"/><text class="d" x="14" y="-36">系统和其他应用</text><text class="d" x="14" y="-16">8 GB</text></g>
+  <g transform="translate(32 336)"><rect class="blue" y="-78.5" width="172" height="77" rx="6"/><text class="on b" x="14" y="-52">编译 App</text><text class="on" x="14" y="-32">10 GB</text></g>
+  <g transform="translate(32 256)"><rect class="amber" y="-38.5" width="172" height="37" rx="6"/><text class="on b s" x="14" y="-15">跑测试</text><text class="on s" x="160" y="-15" text-anchor="end">5 GB</text></g>
+  <g transform="translate(32 216)"><rect class="pink" y="-94.5" width="172" height="93" rx="6"/><text class="on b" x="14" y="-41">本地模型</text><text class="on" x="14" y="-21">12 GB, GPU</text></g>
+  <g transform="translate(32 120)"><rect class="green" y="-46.5" width="172" height="45" rx="6"/><text class="on b s" x="14" y="-19">导出数据</text><text class="on s" x="160" y="-19" text-anchor="end">6 GB</text></g>
+  <path class="wall" d="M24 144V402a6 6 0 0 0 6 6h176a6 6 0 0 0 6-6V144"/>
+  <path d="M24 144H230" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M220 72h6V138h-6" fill="none" stroke="var(--red)" stroke-width="2"/>
+  <text class="r b" x="235" y="102">超出</text><text class="r b" x="235" y="122">9 GB</text>
+  <text class="d" x="235" y="150">内存</text><text class="d" x="235" y="170">32 GB</text>
+  <text class="d" x="24" y="434">内存不够用，</text><text class="d" x="24" y="455">Mac 变得很慢。</text>
+
+  <path d="M318 16V480" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- right: with the queue -->
+  <text class="h" x="350" y="30">用 SmartQueue</text>
+  <rect x="758" y="144" width="172" height="38" rx="4" fill="url(#hatch)" opacity=".8"/>
+  <rect x="773" y="151" width="142" height="24" rx="5" fill="var(--bg)"/><text x="844" y="169" text-anchor="middle">留出 4.8 GB</text>
+  <g transform="translate(758 400)"><rect class="apps" y="-62.5" width="172" height="61" rx="6"/><text class="d" x="14" y="-36">系统和其他应用</text><text class="d" x="14" y="-16">8 GB</text></g>
+  <path class="wall" d="M750 144V402a6 6 0 0 0 6 6h176a6 6 0 0 0 6-6V144"/>
+  <path class="floor" d="M342 408H712"/>
+  <path class="a" d="M618 288C618 50 844 30 844 128" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <text x="606" y="176" text-anchor="end">装得下了，</text><text x="606" y="197" text-anchor="end">就自动开始</text>
+  <g class="job" id="build" transform="translate(758 336)"><rect class="blue" y="-78.5" width="172" height="77" rx="6"/><text class="on b" x="14" y="-52">编译 App</text><text class="on" x="14" y="-32">10 GB</text><g class="ok" opacity="0" transform="translate(196 -40)"><circle class="green" r="11"/><path d="M-5 0L-1.5 4L5-4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g class="job" id="tests" transform="translate(758 256)"><rect class="amber" y="-38.5" width="172" height="37" rx="6"/><text class="on b s" x="14" y="-15">跑测试</text><text class="on s" x="160" y="-15" text-anchor="end">5 GB</text><g class="ok" opacity="0" transform="translate(196 -20)"><circle class="green" r="11"/><path d="M-5 0L-1.5 4L5-4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g class="job" id="model" transform="translate(532 400)"><rect class="pink" y="-94.5" width="172" height="93" rx="6"/><text class="on b" x="14" y="-68">本地模型</text><text class="on" x="14" y="-48">12 GB, GPU</text><g class="ok" opacity="0" transform="translate(196 -48)"><circle class="green" r="11"/><path d="M-5 0L-1.5 4L5-4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g class="job" id="export" transform="translate(350 400)"><rect class="green" y="-46.5" width="172" height="45" rx="6"/><text class="on b s" x="14" y="-19">导出数据</text><text class="on s" x="160" y="-19" text-anchor="end">6 GB</text><g class="ok" opacity="0" transform="translate(196 -24)"><circle class="green" r="11"/><path d="M-5 0L-1.5 4L5-4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <text class="b" x="754" y="434">正在跑</text><text class="d s" x="934" y="434" text-anchor="end">实时负载</text>
+  <text class="s" x="754" y="456">CPU</text><rect x="798" y="445" width="92" height="11" rx="3" fill="var(--apps)"/><g transform="translate(798 445)"><rect class="blue" id="cpu" width="92" height="11" rx="3" transform="scale(0.78 1)"/></g><text class="s p p1" x="934" y="456" text-anchor="end">78%</text><text class="s p p2" x="934" y="456" text-anchor="end" opacity="0">41%</text><text class="s p p3" x="934" y="456" text-anchor="end" opacity="0">28%</text><text class="s p p4" x="934" y="456" text-anchor="end" opacity="0">63%</text><text class="s" x="754" y="480">GPU</text><rect x="798" y="469" width="92" height="11" rx="3" fill="var(--apps)"/><g transform="translate(798 469)"><rect class="pink" id="gpu" width="92" height="11" rx="3" transform="scale(0.06 1)"/></g><text class="s p p1" x="934" y="480" text-anchor="end">6%</text><text class="s p p2" x="934" y="480" text-anchor="end" opacity="0">72%</text><text class="s p p3" x="934" y="480" text-anchor="end" opacity="0">74%</text><text class="s p p4" x="934" y="480" text-anchor="end" opacity="0">5%</text>
+  <text class="b" x="527" y="434" text-anchor="middle">排队中</text>
+  <text class="d n" id="n1" x="527" y="455" text-anchor="middle">下一个要 12 GB，还差 7.8 GB</text><text class="d n" id="n2" x="527" y="455" text-anchor="middle" opacity="0">下一个要 6 GB，还差 3.8 GB</text><text class="d n" id="n3" x="527" y="455" text-anchor="middle" opacity="0">下一个要 10 GB，还差 8.8 GB</text><text class="d n" id="n4" x="527" y="455" text-anchor="middle" opacity="0">下一个要 5 GB，还差 1.8 GB</text>
+</svg>

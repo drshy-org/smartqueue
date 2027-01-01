@@ -1,0 +1,35 @@
+[package]
+name = "smartqueue"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/drshy-org/smartqueue"
+description = "A small, careful job queue for one Mac with Apple silicon"
+readme = "README.md"
+keywords = ["queue", "jobs", "scheduler", "macos", "mcp"]
+categories = ["command-line-utilities", "os::macos-apis"]
+# Only what it is built from. The tests, the experiments and the pictures stay here.
+include = ["/src", "/build.rs", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+publish = false
+
+[package.metadata.docs.rs]
+targets = ["aarch64-apple-darwin"]
+
+[workspace]
+members = ["testkit"]
+
+[dependencies]
+libc = "0.2"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+# What is written and read again has to be the same: a checksum depends on it.
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+toml = { version = "1", default-features = false, features = ["parse", "std"] }
+
+[dev-dependencies]
+testkit = { path = "testkit" }
+
+[profile.release]
+strip = "debuginfo"
+lto = "thin"

@@ -1,0 +1,75 @@
+{
+ "program_sha256": "0f31eac4ba75c6474ad1cb9c03a5ec73ba8eafc5bd6b40ba7af141c8acfd4f63",
+ "machine": {
+  "chip": "Apple M5 Max",
+  "memory_gb": 64,
+  "macos": "27.2"
+ },
+ "runs": [
+  {
+   "experiment": "day",
+   "commit": "pre-release build",
+   "checks": 3316,
+   "failed": [
+    "every signal went to a process of ours, and to the job that it was meant for",
+    "never more shares in use than there are"
+   ],
+   "results": {
+    "ended_while": {
+     "handed in": 20,
+     "waiting": 66,
+     "let in": 20,
+     "running": 78,
+     "stopped": 20,
+     "result": 29
+    },
+    "jobs_in_it": {
+     "handed in": 20,
+     "waiting": 322,
+     "let in": 20,
+     "running": 247,
+     "stopped": 20,
+     "result": 33
+    },
+    "jobs": 2783,
+    "most_mb": 17.97,
+    "most_output_mb": 104.2,
+    "most_logs_mb": 0.27,
+    "papers_kb_each_job": 25.0,
+    "ledger_kb_each_job": 1.2,
+    "longest_life_minutes": 62,
+    "early_mb": 8.78,
+    "late_mb": 8.44,
+    "short": 853,
+    "ended:_succeeded": 2200,
+    "runs": 2712,
+    "stopped_for_memory": 17,
+    "as_it_should_be": 2783,
+    "loud": 90,
+    "protected": 214,
+    "level_changed": 723,
+    "family": 237,
+    "cancelled": 268,
+    "medium": 585,
+    "fails": 274,
+    "ended:_failed": 274,
+    "deaf": 49,
+    "retried": 109,
+    "ended:_cancelled": 308,
+    "retried,_as_it_should_be": 109,
+    "gpu": 213,
+    "scheduler_ended": 78,
+    "supervisor_ended": 14,
+    "level_not_changed:_daemon_down": 4,
+    "memory_ran_out": 18,
+    "ended:_interrupted": 1,
+    "changed_to_the_older_version": 1,
+    "changed_to_the_newer_version": 1,
+    "signals": {
+     "sent": 1708,
+     "to anyone else": 1
+    }
+   }
+  }
+ ]
+}

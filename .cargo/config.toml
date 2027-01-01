@@ -1,0 +1,3 @@
+# Whatever a test program starts ends with it, see scripts/tidy.sh.
+[target.'cfg(target_os = "macos")']
+runner = "scripts/tidy.sh"

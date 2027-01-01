@@ -1,0 +1,34 @@
+name: test
+
+# By hand. Never on `pull_request_target`, which hands the rights of this
+# repository to the code of somebody else.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - run: rustup toolchain install 1.89 --profile minimal
+      - run: cargo +stable fmt --all --check
+      - run: cargo +stable clippy --workspace --all-targets --locked -- -D warnings
+      - run: python3 scripts/check_signals.py
+      - name: the oldest Rust that is promised
+        run: cargo +1.89 build --workspace --locked
+      # A Mac in the cloud has no GPU of its own.
+      - run: >
+          cargo +stable test --workspace --locked --
+          --skip a_child_reads_the_limit
+          --skip the_limit_of_this_machine_makes_sense
+          --skip the_load_of_this_machine_makes_sense
+          --skip reading_for_a_long_time_keeps_nothing

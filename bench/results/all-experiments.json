@@ -1,0 +1,1219 @@
+{
+ "program_sha256": "e4074436edd5e911f6a9ce17e6b26db6fe34d9dc6123acbf96223278479c54ca",
+ "machine": {
+  "chip": "Apple M5 Max",
+  "memory_gb": 64,
+  "macos": "27.2"
+ },
+ "runs": [
+  {
+   "experiment": "acceptance",
+   "commit": "pre-release build",
+   "checks": 18,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 44,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "acceptance",
+   "commit": "pre-release build",
+   "checks": 11,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 120,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "acceptance",
+   "commit": "pre-release build",
+   "checks": 10,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 10,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "acceptance",
+   "commit": "pre-release build",
+   "checks": 25,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 22,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "acceptance",
+   "commit": "pre-release build",
+   "checks": 21,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 5,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "acceptance",
+   "commit": "pre-release build",
+   "checks": 17,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 4,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "agents",
+   "commit": "pre-release build",
+   "checks": 121,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 12,
+     "to anyone else": 0
+    },
+    "states": {
+     "succeeded": 5,
+     "failed": 5,
+     "running": 5,
+     "queued": 5,
+     "cancelled": 5,
+     "stopping": 5,
+     "interrupted": 5,
+     "gave_up": 5,
+     "requeued": 5
+    },
+    "characters for the list of tools": 5190,
+    "seconds until a wait is forgotten": {
+     "its input ends": 0.01,
+     "it is ended by force": 0.0
+    },
+    "of 10 requests without an answer had arrived": 9
+   }
+  },
+  {
+   "experiment": "exp1",
+   "commit": "pre-release build",
+   "checks": 14,
+   "failed": [],
+   "results": {
+    "idle_and_quick": {
+     "accept_ms": [
+      9.4442,
+      11.7834,
+      10.5588,
+      12.3818,
+      8.7761,
+      10.6686,
+      11.7688,
+      11.5668,
+      9.8088,
+      10.6508,
+      10.6463,
+      9.6924,
+      10.4138,
+      9.7338,
+      9.9148,
+      9.9805,
+      9.7353,
+      10.8175,
+      12.8055,
+      9.0198
+     ],
+     "stop_s": [
+      0.0316,
+      0.0327,
+      0.0343,
+      0.032,
+      0.0394,
+      0.0324,
+      0.0312,
+      0.0435,
+      0.0342,
+      0.0303,
+      0.027,
+      0.0468,
+      0.0337,
+      0.0316,
+      0.0352,
+      0.0324,
+      0.0308,
+      0.0308,
+      0.0504,
+      0.0324
+     ],
+     "stop_stubborn_s": [
+      10.2078,
+      10.1897,
+      10.1946
+     ],
+     "full_sync_ms": [
+      2.6843,
+      9.6809,
+      8.9545,
+      8.9803,
+      1.679,
+      3.5605,
+      4.305,
+      2.7463,
+      2.3307,
+      3.0536,
+      4.196,
+      4.9088,
+      3.8523,
+      3.6975,
+      3.1668,
+      2.9546,
+      3.4686,
+      2.985,
+      2.6215,
+      2.9585,
+      2.7047,
+      2.7187,
+      2.2715,
+      1.9483,
+      3.873,
+      2.8296,
+      3.9008,
+      2.9314,
+      3.9387,
+      2.9952,
+      3.8992,
+      3.8562,
+      2.5183,
+      3.9574,
+      2.5062,
+      3.634,
+      3.7089,
+      3.9918,
+      3.8696,
+      3.9381,
+      3.8573,
+      3.0684,
+      2.9732,
+      3.623,
+      2.7074,
+      3.8439,
+      4.3682,
+      3.9359,
+      3.2682,
+      3.8808,
+      2.9054,
+      2.9955,
+      3.5384,
+      2.442,
+      2.0219,
+      3.9007,
+      2.2166,
+      3.5689,
+      3.5395,
+      3.4704,
+      3.0615,
+      3.0047,
+      3.3757,
+      4.0442,
+      3.4585,
+      3.9113,
+      3.0686,
+      2.8341,
+      4.0423,
+      3.938,
+      3.945,
+      3.4493,
+      2.9192,
+      2.215,
+      3.9655,
+      3.7028,
+      2.9669,
+      2.9504,
+      4.0448,
+      4.0036,
+      3.582,
+      3.6438,
+      2.9162,
+      3.9113,
+      3.7759,
+      3.2531,
+      3.0634,
+      4.6648,
+      2.5555,
+      2.0588,
+      1.9649,
+      6.8479,
+      3.3637,
+      1.9201,
+      2.8078,
+      3.2924,
+      2.2246,
+      3.5584,
+      4.5627,
+      2.9962
+     ],
+     "idle": {
+      "seconds": 1801,
+      "cpu_ms": 27.804,
+      "memory_mb": 4.91
+     },
+     "one_job_running": {
+      "share_of_a_core": 0.0016,
+      "memory_mb": 4.7
+     }
+    },
+    "signals": {
+     "sent": 111,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "exp2",
+   "commit": "pre-release build",
+   "checks": 31,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 14,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "exp3",
+   "commit": "pre-release build",
+   "checks": 662,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 202,
+     "to anyone else": 0
+    },
+    "crash": {
+     "asked": 51,
+     "refused": 51,
+     "most copies": 1,
+     "jobs": 12,
+     "whole": 12,
+     "files_checked": 7,
+     "old: launchd restarts after": [
+      0.0069,
+      0.0055,
+      0.0053,
+      0.0048,
+      0.0062,
+      0.0056,
+      0.0056,
+      0.0051,
+      0.005,
+      0.0062
+     ],
+     "old: answers after": [
+      0.0732,
+      0.0636,
+      0.0713,
+      0.0621,
+      0.0684,
+      0.0678,
+      0.0723,
+      0.067,
+      0.0646,
+      0.0453
+     ],
+     "young: launchd restarts after": [
+      8.0085,
+      8.0075,
+      8.0078,
+      5.0108,
+      8.0097,
+      6.0111,
+      7.0101,
+      8.0113,
+      8.0102,
+      6.0099
+     ],
+     "young: answers after": [
+      8.0636,
+      8.0748,
+      8.0805,
+      5.0539,
+      8.0698,
+      6.0776,
+      7.0666,
+      8.0596,
+      8.0878,
+      6.0712
+     ]
+    },
+    "upgrade": {
+     "registered again": 5,
+     "seconds away": [
+      0.4492,
+      0.2792,
+      0.2538,
+      0.2684,
+      0.2553
+     ],
+     "jobs": 3,
+     "whole": 3,
+     "asked": 15,
+     "refused": 15,
+     "most copies": 1,
+     "crashes at the start": {
+      "jobs": 60,
+      "ran twice": 0,
+      "never ran": 0
+     },
+     "a second copy demanded": {
+      "asked": 30,
+      "refused": 29,
+      "not begun yet": 1,
+      "most copies": 1
+     }
+    },
+    "orphans": {
+     "supervisor ended": 15,
+     "everything found": 15,
+     "nothing left before the second run": 15,
+     "processes left behind": 30,
+     "of these only named": 0,
+     "from stop to second run": [
+      0.2019,
+      0.1546,
+      1.2306,
+      0.2298,
+      0.2476,
+      1.2931,
+      0.2459,
+      0.2829,
+      1.2622,
+      0.2464,
+      0.8359,
+      1.0838,
+      0.8259,
+      0.8339,
+      1.0684
+     ],
+     "marker readable": {
+      "sh": false,
+      "python": true,
+      "node": true
+     }
+    },
+    "unseen": {
+     "left behind": 18,
+     "found and stopped": 9,
+     "found, left alone and named": 9,
+     "not found": 0,
+     "runs that overlapped": 0,
+     "hidden on purpose": "3, of which 3 were found; overlaps: 0"
+    },
+    "blocked": {
+     "result could not be stored": 5,
+     "stored all the same": 0,
+     "results kept": 5,
+     "stored after": [
+      0.1141,
+      0.1162,
+      0.0986,
+      0.1031,
+      0.6432
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "install",
+   "commit": "pre-release build",
+   "checks": 94,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 8,
+     "to anyone else": 0
+    },
+    "seconds for `setup`": 0.37,
+    "exit code of the program that was written over while it ran": -9,
+    "seconds until an update is given up": 120,
+    "what a failed update says": "smartqueue: HOME/Library/LaunchAgents/LABEL.plist: Permission denied (os error 13)",
+    "removal with a file of the Finder": [
+     0,
+     "`HOME/bin/smartqueue uninstall` removes the output, too; delete the program itself after that"
+    ]
+   }
+  },
+  {
+   "experiment": "long",
+   "commit": "pre-release build",
+   "checks": 3264,
+   "failed": [],
+   "results": {
+    "ended_while": {
+     "handed in": 20,
+     "waiting": 37,
+     "let in": 20,
+     "running": 81,
+     "stopped": 21,
+     "result": 26
+    },
+    "jobs_in_it": {
+     "handed in": 20,
+     "waiting": 87,
+     "let in": 20,
+     "running": 271,
+     "stopped": 21,
+     "result": 30
+    },
+    "jobs": 3082,
+    "most_mb": 15.3,
+    "most_output_mb": 106.2,
+    "most_logs_mb": 0.44,
+    "papers_kb_each_job": 25.2,
+    "ledger_kb_each_job": 1.0,
+    "longest_life_minutes": 64,
+    "early_mb": 7.47,
+    "late_mb": 7.97,
+    "medium": 589,
+    "short": 1005,
+    "ended:_succeeded": 2404,
+    "runs": 3074,
+    "stopped_for_memory": 19,
+    "as_it_should_be": 3082,
+    "protected": 230,
+    "loud": 116,
+    "family": 223,
+    "scheduler_ended": 81,
+    "gpu": 231,
+    "cancelled": 342,
+    "fails": 287,
+    "ended:_failed": 287,
+    "supervisor_ended": 11,
+    "ended:_cancelled": 390,
+    "deaf": 59,
+    "memory_ran_out": 20,
+    "ended:_interrupted": 1,
+    "signals": {
+     "sent": 2166,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "many",
+   "commit": "pre-release build",
+   "checks": 28,
+   "failed": [],
+   "results": {
+    "seconds until one of 50 has its number": [
+     0.146,
+     0.1321,
+     0.1132,
+     0.0998,
+     0.0897,
+     0.077,
+     0.0697,
+     0.0587,
+     0.0495,
+     0.0382,
+     0.0249,
+     0.0178,
+     0.0131,
+     0.0154,
+     0.0123,
+     0.0142,
+     0.0128,
+     0.0148,
+     0.0127,
+     0.0125,
+     0.0132,
+     0.0116,
+     0.0112,
+     0.012,
+     0.0102,
+     0.0141,
+     0.0124,
+     0.0119,
+     0.0133,
+     0.0139,
+     0.0157,
+     0.0125,
+     0.0267,
+     0.0299,
+     0.0259,
+     0.0247,
+     0.0148,
+     0.0121,
+     0.0133,
+     0.0146,
+     0.0127,
+     0.0121,
+     0.012,
+     0.015,
+     0.0116,
+     0.0128,
+     0.0125,
+     0.0122,
+     0.0157,
+     0.0136
+    ],
+    "with 20 running, 950 waiting and 100 clients": {
+     "minutes": 10.0,
+     "percent of a core": 1.23,
+     "MB": 18.9,
+     "MB at most, ever": 55.3,
+     "times the ledger was written": 20
+    },
+    "seconds until a stop is in the ledger": [
+     0.0119,
+     0.0086,
+     0.0106,
+     0.0087,
+     0.0097
+    ],
+    "signals": {
+     "sent": 220,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "outside",
+   "commit": "pre-release build",
+   "checks": 24,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 0,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "priority",
+   "commit": "pre-release build",
+   "checks": 13,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 0,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "reaction",
+   "commit": "pre-release build",
+   "checks": 13,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 20,
+     "to anyone else": 0
+    },
+    "50 MB a second": {
+     "stopped": 5,
+     "in time": 5,
+     "told after": [
+      5.0715,
+      5.0513,
+      4.1111,
+      5.0626,
+      5.0708
+     ],
+     "gone after": [
+      5.0922,
+      5.0775,
+      4.14,
+      5.0691,
+      5.0803
+     ],
+     "grown meanwhile": [
+      254.0314,
+      253.1096,
+      206.8908,
+      252.1252,
+      255.1096
+     ],
+     "left": [
+      358.607,
+      359.5445,
+      406.7633,
+      361.5289,
+      358.5445
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "reaction",
+   "commit": "pre-release build",
+   "checks": 13,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 20,
+     "to anyone else": 0
+    },
+    "100 MB a second": {
+     "stopped": 5,
+     "in time": 5,
+     "told after": [
+      4.5427,
+      4.4955,
+      4.4887,
+      4.4715,
+      4.4994
+     ],
+     "gone after": [
+      4.5673,
+      4.5036,
+      4.4921,
+      4.4943,
+      4.5247
+     ],
+     "grown meanwhile": [
+      455.0628,
+      449.0472,
+      449.0316,
+      449.9378,
+      450.9847
+     ],
+     "left": [
+      157.6069,
+      163.6381,
+      162.6225,
+      162.8569,
+      160.6694
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "reaction",
+   "commit": "pre-release build",
+   "checks": 13,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 20,
+     "to anyone else": 0
+    },
+    "300 MB a second": {
+     "stopped": 5,
+     "in time": 0,
+     "told after": [
+      4.4899,
+      4.4515,
+      4.4545,
+      4.4452,
+      4.4172
+     ],
+     "gone after": [
+      4.5028,
+      4.4585,
+      4.4717,
+      4.4738,
+      4.4248
+     ],
+     "grown meanwhile": [
+      1350.8604,
+      1334.876,
+      1341.9697,
+      1340.376,
+      1325.9072
+     ],
+     "left": [
+      -738.1907,
+      -721.2219,
+      -736.3625,
+      -730.7063,
+      -721.2688
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "reaction",
+   "commit": "pre-release build",
+   "checks": 13,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 20,
+     "to anyone else": 0
+    },
+    "300 MB a second after a quiet minute": {
+     "stopped": 5,
+     "in time": 0,
+     "told after": [
+      4.8698,
+      4.7997,
+      4.8214,
+      4.7822,
+      4.849
+     ],
+     "gone after": [
+      4.8948,
+      4.8119,
+      4.8257,
+      4.791,
+      4.8705
+     ],
+     "grown meanwhile": [
+      1469.5792,
+      1443.5635,
+      1442.4073,
+      1433.3761,
+      1461.4854
+     ],
+     "left": [
+      -860.9251,
+      -829.9095,
+      -834.7688,
+      -822.7532,
+      -847.8157
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "readings",
+   "commit": "pre-release build",
+   "checks": 12,
+   "failed": [
+    "killed: the memory comes back"
+   ],
+   "results": {
+    "signals": {
+     "sent": 81,
+     "to anyone else": 0
+    },
+    "random data": {
+     "real size in MB": 1024,
+     "said to use": [
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144
+     ],
+     "the machine has less": [
+      1280.9688,
+      716.1719,
+      1180.8516,
+      940.7188,
+      914.3906,
+      1058.2344,
+      1380.6016,
+      681.7578,
+      1002.2422
+     ]
+    },
+    "a mapped file": {
+     "real size in MB": 1024,
+     "said to use": [
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144
+     ],
+     "the machine has less": [
+      178.75,
+      -110.8047,
+      129.9922,
+      44.9141,
+      -330.4062,
+      31.3516,
+      125.4219,
+      101.2734,
+      -136.375
+     ]
+    },
+    "back after a job was asked": {
+     "seconds after its end": [
+      0.0,
+      0.0,
+      0.2201,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2202,
+      0.2201
+     ],
+     "MB of 2048": [
+      2003.375,
+      2162.5,
+      2078.6328,
+      1927.7266,
+      879.5156,
+      1990.8438,
+      1875.5938,
+      2345.6875,
+      2317.3594
+     ]
+    },
+    "back after a job was killed": {
+     "seconds after its end": [
+      0.0,
+      0.1066,
+      0.0,
+      0.0,
+      0.0,
+      1.5843,
+      0.1054,
+      0.0,
+      0.1101
+     ],
+     "MB of 2048": [
+      2181.5469,
+      1925.4609,
+      2046.5078,
+      1193.125,
+      1511.5234,
+      9198.7891,
+      1673.0938,
+      1785.6016,
+      1816.125
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "readings",
+   "commit": "pre-release build",
+   "checks": 12,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 81,
+     "to anyone else": 0
+    },
+    "random data": {
+     "real size in MB": 1024,
+     "said to use": [
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144,
+      1030.144
+     ],
+     "the machine has less": [
+      826.0156,
+      1036.0469,
+      1439.3125,
+      822.6641,
+      1030.3125,
+      1230.1797,
+      1038.9062,
+      1033.7578,
+      1047.8203
+     ]
+    },
+    "a mapped file": {
+     "real size in MB": 1024,
+     "said to use": [
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144,
+      6.144
+     ],
+     "the machine has less": [
+      113.3047,
+      -189.3594,
+      5.3984,
+      203.5,
+      -189.9531,
+      13.75,
+      -692.3125,
+      -4.0938,
+      -270.5547
+     ]
+    },
+    "back after a job was asked": {
+     "seconds after its end": [
+      0.0,
+      0.4404,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1061
+     ],
+     "MB of 2048": [
+      1897.5547,
+      2295.875,
+      1928.1094,
+      2092.5234,
+      2379.4219,
+      784.4922,
+      1910.25,
+      1903.0312,
+      2040.8438
+     ]
+    },
+    "back after a job was killed": {
+     "seconds after its end": [
+      0.1047,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1101,
+      0.2201,
+      0.1064
+     ],
+     "MB of 2048": [
+      2083.9766,
+      1640.9922,
+      2328.8594,
+      2060.5156,
+      1749.6641,
+      1891.1641,
+      1758.6016,
+      4476.3125,
+      2063.9609
+     ]
+    }
+   }
+  },
+  {
+   "experiment": "recovery",
+   "commit": "pre-release build",
+   "checks": 309,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 113,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "recovery",
+   "commit": "pre-release build",
+   "checks": 83,
+   "failed": [
+    "logs: came to its end: OSError(6, 'Device not configured')"
+   ],
+   "results": {
+    "signals": {
+     "sent": 9,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "recovery",
+   "commit": "pre-release build",
+   "checks": 90,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 8,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "restart",
+   "commit": "pre-release build",
+   "checks": 33,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 39,
+     "to anyone else": 0
+    },
+    "clean": "passed",
+    "crash": "passed",
+    "then_crash": "passed"
+   }
+  },
+  {
+   "experiment": "services",
+   "commit": "pre-release build",
+   "checks": 70,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 28,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "strangers",
+   "commit": "pre-release build",
+   "checks": 88,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 65,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "together",
+   "commit": "pre-release build",
+   "checks": 13,
+   "failed": [],
+   "results": {
+    "one by one": {
+     "seconds that a job waited": [
+      0.0,
+      15.08,
+      20.1,
+      30.11,
+      35.12,
+      45.15,
+      60.19,
+      65.2,
+      75.23,
+      80.26,
+      85.29,
+      95.32,
+      0.0,
+      15.03,
+      20.04,
+      30.07,
+      35.08,
+      45.1,
+      60.13,
+      65.15,
+      75.17,
+      80.2,
+      85.22,
+      95.24,
+      0.0,
+      15.03,
+      20.04,
+      30.08,
+      35.1,
+      45.13,
+      60.16,
+      65.19,
+      75.22,
+      80.23,
+      85.25,
+      95.26
+     ],
+     "seconds until all were done": [
+      100.34,
+      100.25,
+      100.28
+     ]
+    },
+    "together": {
+     "seconds that a job waited": [
+      0.05,
+      0.05,
+      0.03,
+      0.04,
+      0.03,
+      14.99,
+      5.0,
+      10.03,
+      5.01,
+      10.02,
+      10.07,
+      10.01,
+      0.03,
+      0.04,
+      0.05,
+      0.03,
+      0.04,
+      15.02,
+      5.01,
+      10.02,
+      5.02,
+      10.05,
+      10.04,
+      10.06,
+      0.04,
+      0.03,
+      0.06,
+      0.04,
+      0.05,
+      14.99,
+      4.98,
+      10.02,
+      4.99,
+      10.0,
+      10.03,
+      10.02
+     ],
+     "seconds until all were done": [
+      30.26,
+      30.26,
+      30.25
+     ]
+    },
+    "signals": {
+     "sent": 0,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "upgrade",
+   "commit": "pre-release build",
+   "checks": 902,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 92,
+     "to anyone else": 0
+    }
+   }
+  },
+  {
+   "experiment": "wrong_ones",
+   "commit": "pre-release build",
+   "checks": 311,
+   "failed": [],
+   "results": {
+    "signals": {
+     "sent": 79,
+     "to anyone else": 0
+    }
+   }
+  }
+ ]
+}

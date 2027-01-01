@@ -1,0 +1,13 @@
+[package]
+name = "testkit"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+description = "Programs that only the tests use"
+publish = false
+
+[dependencies]
+libc = "0.2"
+smartqueue = { path = ".." }
+serde_json = "1"

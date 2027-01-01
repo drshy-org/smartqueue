@@ -1,0 +1,30 @@
+class Smartqueue < Formula
+  desc "Small, careful job queue for one Mac"
+  homepage "https://github.com/drshy-org/smartqueue"
+  url "{{ADDRESS}}/smartqueue-{{VERSION}}-macos-arm64.tar.gz"
+  version "{{VERSION}}"
+  sha256 "{{SHA256}}"
+  license "MIT"
+
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
+
+  def install
+    bin.install "smartqueue"
+    prefix.install "THIRD-PARTY.txt"
+  end
+
+  def caveats
+    <<~EOS
+      Start it, now and after each login. Do this after an update as well:
+        smartqueue setup
+
+      Before you remove it with Homebrew, let it remove what it has set up:
+        smartqueue uninstall
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/smartqueue version")
+  end
+end

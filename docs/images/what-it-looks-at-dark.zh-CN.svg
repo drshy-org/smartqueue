@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 252" role="img" aria-label="它看哪些数据。内存和 GPU 份额决定谁能开始。整台 Mac 的 CPU 和 GPU 负载会实时显示，并写进每个任务的记录。">
+  <style>
+    /* The light and the dark file differ only in the next line. */
+    svg{--ink:#eef2f6;--dim:#9aa4af;--line:#3f4752;--box:#161b22;--apps:#2c333c;--hatch:#59636e;--red:#ff7b72;--redbg:#3a1a1c;--bg:#0d1117}
+    svg{--blue:#3d84f5;--amber:#e49c00;--pink:#e06fb0;--green:#17a77a}
+    text{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-size:16px;fill:var(--ink)}
+    .h{font-size:21px;font-weight:700} .b{font-weight:600} .t{font-size:18px} .d{fill:var(--dim)} .r{fill:var(--red)} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:14px}
+    .on{fill:#101317} .s{font-size:15px}
+    .blue{fill:var(--blue)} .amber{fill:var(--amber)} .pink{fill:var(--pink)} .green{fill:var(--green)} .apps{fill:var(--apps)}
+    .box{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+    .wall{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round} .floor{stroke:var(--line);stroke-width:2.5;stroke-linecap:round}
+    .a{fill:none;stroke:var(--dim);stroke-width:2;marker-end:url(#a)}
+    .g{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--hatch)" stroke-width="2"/></pattern>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="var(--dim)"/></marker>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
+  </defs>
+
+  <g transform="translate(16 8)"><rect class="box" width="300" height="236" rx="12"/><text class="b t" x="20" y="36">内存</text><text x="20" y="59">决定谁能开始</text><rect x="15" y="86" width="270" height="70" rx="8" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect class="apps" x="21" y="92" width="61" height="58" rx="5"/><text class="d s" x="51.5" y="126" text-anchor="middle">应用</text><rect class="pink" x="85" y="92" width="94" height="58" rx="5"/><text class="on s" x="132" y="126" text-anchor="middle">模型</text><text class="d s" x="210" y="126" text-anchor="middle">空闲</text><rect x="238" y="92" width="41" height="58" rx="5" fill="url(#hatch)" opacity=".8"/><rect x="240" y="112" width="37" height="20" rx="4" fill="var(--box)"/><text class="s" x="258.5" y="126" text-anchor="middle">留出</text><text class="d" x="20" y="196">任务要的内存真的空着，才会开始。</text><text class="d" x="20" y="216">其他应用占着的，不算空闲。</text></g>
+  <g transform="translate(330 8)"><rect class="box" width="300" height="236" rx="12"/><text class="b t" x="20" y="36">GPU</text><text x="20" y="59">决定谁能开始</text><rect x="15" y="86" width="270" height="70" rx="8" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect class="pink" x="21" y="92" width="127" height="58" rx="5"/><text class="on s" x="84.5" y="117" text-anchor="middle">模型</text><text class="on s" x="84.5" y="137" text-anchor="middle">50</text><rect class="green" x="151" y="92" width="76" height="58" rx="5"/><text class="on s" x="189" y="117" text-anchor="middle">训练</text><text class="on s" x="189" y="137" text-anchor="middle">30</text><text class="d s" x="255" y="126" text-anchor="middle">20</text><text class="d" x="20" y="196">一共 100 份。每个 GPU 任务占 50，</text><text class="d" x="20" y="216">也可以自己写明占多少。</text></g>
+  <g transform="translate(644 8)"><rect class="box" width="300" height="236" rx="12"/><text class="b t" x="20" y="36">CPU 和 GPU 负载</text><text x="20" y="59">实时显示，并且记录下来</text><path d="M62 84V116H232M62 124V156H232" fill="none" stroke="var(--line)" stroke-width="1.5"/><text class="s" x="20" y="106">CPU</text><text class="s" x="20" y="146">GPU</text><path class="g" stroke="var(--blue)" d="M64 112L84 108L100 92L118 96L136 88L156 91L172 104L190 98L210 101L230 94"/><path class="g" stroke="var(--pink)" d="M64 153L84 152L100 150L116 134L136 131L156 133L176 129L194 132L210 130L230 133"/><text class="s" x="282" y="106" text-anchor="end">63%</text><text class="s" x="282" y="146" text-anchor="end">71%</text><text class="d" x="20" y="196">整台 Mac 现在有多忙，</text><text class="d" x="20" y="216">每个任务跑的时候有多忙。</text></g>
+</svg>

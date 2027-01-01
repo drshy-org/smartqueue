@@ -1,0 +1,105 @@
+# The settings of smartqueue.
+# To change one, remove the `#` in front of it. The values here are those that
+# count as long as nothing else is set. A change counts after `reload`. If there
+# is a mistake in this file, `reload` names the line, and nothing changes.
+#
+# Sizes: "10 GB", "512 MB" or just 10, which means GB.
+# Times: "500ms", "90s", "15m", "2h" or "30d".
+
+
+# --- Memory ---
+
+# This much memory stays free when a job is started, as a share of all memory or as a size.
+#reserve = "15%"
+# With less than this and one more sign of trouble, a job is stopped. Not more than `reserve`.
+#danger_line = "15%"
+# If macOS warns and has to bring back more memory pages a second than this, three times in a row, nothing is started.
+#page_rate_yellow = 10_000
+# More memory pages a second than this are a sign of trouble.
+#page_rate_red = 50_000
+# If swap grows by this much in 20 seconds, that is a sign of trouble. After a quarter of it nothing is started.
+#swap_growth = "1 GB"
+# How often to look at the memory.
+#check_every = "1s"
+
+
+# --- Starting and stopping ---
+
+# A start that takes longer than this has failed.
+#start_timeout = "30s"
+# After so many failed starts in a row the job has failed.
+#max_start_failures = 3
+# A job that is asked to stop gets this long to finish. Then it is ended by force, unless it uses the GPU.
+#stop_grace = "10s"
+# The same, when memory is so short that macOS calls it critical.
+#stop_grace_critical = "3s"
+# After a job has been stopped, wait this long before deciding whether to stop another one.
+#settle = "10s"
+# If a job that was asked to stop is still there after this time, another one may be stopped.
+#stuck_after = "60s"
+# The same, when memory is critical.
+#stuck_after_critical = "10s"
+# When the command of a job has ended, processes that it left behind get this long to end as well.
+#leftover_wait = "10s"
+# A job that was stopped to save memory runs again after memory has been fine for this long.
+#calm_before_rerun = "30s"
+# The same, for a job that has been stopped twice.
+#calm_before_rerun_second = "5m"
+# A job that has been stopped so many times to save memory is given up.
+#max_memory_stops = 3
+# A job that has been interrupted so many times, for example by restarts, does not run again by itself.
+#max_interruptions = 3
+# A job that uses this much more memory than it asked for is stopped before others of the same level.
+#over_request = "25%"
+# When memory runs out, stopping a job waits this long at most for the records to be written.
+#ledger_wait = "2s"
+
+
+# --- Who goes first ---
+
+# Compared from left to right: the level of the job, then submitters in turn. First come, first served always comes last.
+#order = ["level", "turns"]
+# When a big job has waited this long for memory, memory is kept free for it.
+#big_job_wait = "15m"
+# The same, when so many later jobs have been started before it.
+#big_job_passes = 5
+
+
+# --- GPU ---
+
+# So many GPU jobs run at the same time. "auto" begins with 2 and goes up to 4 if there is no trouble.
+#gpu_slots = "auto"
+# GPU jobs that run at the same time get this much memory together. "auto" is 80% of what macOS lets the GPU use.
+#gpu_mem_limit = "auto"
+# Whether a GPU job may be stopped to save memory.
+#gpu_auto_stop = false
+# Give a warning if this much more memory is locked after the last GPU job than before the first one.
+#gpu_leak_alarm = "4 GB"
+# That warning comes if it is still so after this time.
+#gpu_leak_alarm_after = "10m"
+# If the machine restarts unexpectedly so many times in 24 hours during GPU jobs, no more are started until you allow it.
+#gpu_crash_hold = 2
+
+
+# --- Alarms, disk and logs ---
+
+# Give a warning when a job has been running for this long. It is not stopped.
+#long_run_alarm = "12h"
+# With less free disk space than this, old logs are deleted; if that is not enough, nothing is started. "auto" is 40 GB, or a tenth of a small disk.
+#disk_min = "auto"
+# Of a log that gets longer than this, only the last part is kept.
+#log_max = "100 MB"
+# When all logs together take more than this, the oldest are deleted.
+#log_total = "20 GB"
+# So many days after its end, a job is deleted with everything that belongs to it.
+#keep_days = 30
+# When so many jobs have not ended yet, no more are accepted.
+#max_unfinished = 1_000
+
+
+# --- Folders ---
+
+# Jobs in these folders count one level higher ("raise") or lower ("lower"). Leave this at the end of the file.
+#[folder_level]
+# "/Users/me/website" = "raise"
+# "/Users/me/archive" = "lower"

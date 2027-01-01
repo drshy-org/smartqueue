@@ -1,0 +1,29 @@
+{
+ "program_sha256": "0f31eac4ba75c6474ad1cb9c03a5ec73ba8eafc5bd6b40ba7af141c8acfd4f63",
+ "machine": {
+  "chip": "Apple M5 Max",
+  "memory_gb": 64,
+  "macos": "27.2"
+ },
+ "runs": [
+  {
+   "experiment": "two",
+   "commit": "pre-release build",
+   "checks": 9,
+   "failed": [],
+   "results": {
+    "jobs_with_all_shares": 400,
+    "overlaps_by_their_own_clocks": 0,
+    "overlaps_in_the_ledger": 0,
+    "longest_in_the_ledger_ms": 0,
+    "jobs_cancelled": 150,
+    "children_that_got_a_signal": 146,
+    "not_from_that_job": 0,
+    "signals": {
+     "sent": 449,
+     "to anyone else": 0
+    }
+   }
+  }
+ ]
+}

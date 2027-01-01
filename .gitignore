@@ -1,0 +1,13 @@
+/target
+**/target
+*.log
+*.jsonl
+*.db
+*.db-wal
+*.db-shm
+*.dmg
+*.sock
+.DS_Store
+/lab-results
+__pycache__/
+/dist

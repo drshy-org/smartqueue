@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 960 276" role="img" aria-label="You, your scripts and AI agents submit jobs to one scheduler. It measures the free memory, decides who runs and who waits, writes each step to disk first, and gives each job its own supervisor.">
+  <style>
+    /* The light and the dark file differ only in the next line. */
+    svg{--ink:#1a1e24;--dim:#59636e;--line:#c4ccd5;--box:#f4f6f8;--apps:#dde2e8;--hatch:#b9c2cc;--red:#cf222e;--redbg:#ffebe9;--bg:#ffffff}
+    svg{--blue:#3d84f5;--amber:#e49c00;--pink:#e06fb0;--green:#17a77a}
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:16px;fill:var(--ink)}
+    .h{font-size:21px;font-weight:700} .b{font-weight:600} .t{font-size:18px} .d{fill:var(--dim)} .r{fill:var(--red)} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:14px}
+    .on{fill:#101317} .s{font-size:15px}
+    .blue{fill:var(--blue)} .amber{fill:var(--amber)} .pink{fill:var(--pink)} .green{fill:var(--green)} .apps{fill:var(--apps)}
+    .box{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+    .wall{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round} .floor{stroke:var(--line);stroke-width:2.5;stroke-linecap:round}
+    .a{fill:none;stroke:var(--dim);stroke-width:2;marker-end:url(#a)}
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--hatch)" stroke-width="2"/></pattern>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="var(--dim)"/></marker>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker>
+  </defs>
+
+  <text class="d" x="16" y="26">Who submits jobs</text>
+  <g transform="translate(16 40)"><rect class="box" width="214" height="64" rx="10"/><text class="b" x="16" y="28">You</text><text class="d m" x="16" y="49">smartqueue submit</text></g>
+  <g transform="translate(16 120)"><rect class="box" width="214" height="64" rx="10"/><text class="b" x="16" y="28">Scripts</text><text class="d m" x="16" y="49">smartqueue … --json</text></g>
+  <g transform="translate(16 200)"><rect class="box" width="214" height="64" rx="10"/><text class="b" x="16" y="28">AI agents, over MCP</text><text class="d m" x="16" y="49">smartqueue mcp</text></g>
+
+  <text class="d" x="328" y="26">What decides</text>
+  <g transform="translate(328 40)">
+    <rect class="box" width="280" height="224" rx="12" style="stroke:var(--ink);stroke-width:2.5"/>
+    <text class="h" x="20" y="37">Scheduler</text>
+    <text class="d" x="20" y="61">always on, about 5 MB when idle</text>
+    <text x="20" y="95">measures the free memory</text><text x="20" y="119">decides who runs and who waits</text><text x="20" y="143">writes each step to disk first</text>
+    <path d="M20 164H260" stroke="var(--line)" stroke-width="1.5"/>
+    <text class="m d" x="20" y="188">~/.smartqueue</text><text class="d" x="140" y="188">settings,</text>
+    <text class="d" x="20" y="209">job records and output</text>
+  </g>
+
+  <text class="d" x="700" y="26">Jobs, each with a supervisor</text>
+  <g transform="translate(700 40)"><rect class="box" width="244" height="64" rx="10"/><rect class="blue" x="10" y="10" width="224" height="44" rx="6"/><text class="on b" x="122" y="38" text-anchor="middle">App build</text></g>
+  <g transform="translate(700 120)"><rect class="box" width="244" height="64" rx="10"/><rect class="amber" x="10" y="10" width="224" height="44" rx="6"/><text class="on b" x="122" y="38" text-anchor="middle">Test suite</text></g>
+  <g transform="translate(700 200)"><rect class="box" width="244" height="64" rx="10"/><rect class="pink" x="10" y="10" width="224" height="44" rx="6"/><text class="on b" x="122" y="38" text-anchor="middle">Local model</text></g>
+
+  <path class="a" d="M232 72C280 72 280 130 324 130"/><path class="a" d="M232 152H324"/><path class="a" d="M232 232C280 232 280 174 324 174"/>
+  <path class="a" d="M610 130C655 130 655 72 696 72"/><path class="a" d="M610 152H696"/><path class="a" d="M610 174C655 174 655 232 696 232"/>
+</svg>

@@ -1,0 +1,65 @@
+name: try-install
+
+# Builds a release as packaging/build.sh does, and installs, uses and removes it
+# on Macs that have never seen it. Publishes nothing. Only by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      everywhere:
+        description: also on the oldest macOS, and what another system says
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  newest:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ADDRESS=http://127.0.0.1:8123 packaging/build.sh
+      - run: python3 packaging/try-install.py dist
+      - name: launchd does not know it any more
+        run: if launchctl list | grep -i smartqueue; then exit 1; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  # The same files, on the oldest macOS that there is.
+  oldest:
+    if: inputs.everywhere
+    needs: newest
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - run: python3 packaging/try-install.py dist
+      - name: launchd does not know it any more
+        run: if launchctl list | grep -i smartqueue; then exit 1; fi
+
+  elsewhere:
+    if: inputs.everywhere
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: another system gets one clear sentence
+        run: |
+          if cargo install --locked --path . 2> said; then exit 1; fi
+          cat said
+          grep "SmartQueue only runs on a Mac with Apple silicon" said
+          if grep 'error\[E' said; then exit 1; fi
