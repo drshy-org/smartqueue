@@ -136,12 +136,13 @@ fn if_nobody_asks_it_never_looks() {
 #[test]
 fn a_job_that_does_not_wait_for_memory_is_no_reason_to_look() {
     let daemon = Daemon::pretended("gpu");
-    let config = format!("{CONFIG}gpu_slots = 2\ngpu_mem_limit = \"6 GB\"\n");
+    // How much macOS lets the GPU use is not made up, and may be less than 5 GB.
+    let config = format!("{CONFIG}gpu_slots = 2\ngpu_mem_limit = \"2 GB\"\n");
     fs::write(daemon.folder.join("home/config.toml"), config).unwrap();
     until("it is known what the GPU may use", || {
         daemon.ask(&["reload"]).0 == 0 && daemon.ask(&["machine"]).1["gpu"]["slots"] == 2
     });
-    let on_gpu = ["--gpu", "yes", "--mem", "5 GB"];
+    let on_gpu = ["--gpu", "yes", "--mem", "1.5 GB"];
     let first = daemon.submit(&on_gpu, &["/bin/sleep", "60"]);
     until("it runs", || daemon.state(&first) == "running");
     let second = daemon.submit(&on_gpu, &["/usr/bin/true"]);

@@ -15,6 +15,12 @@ fn number(value: &Value) -> f64 {
 const NAP: &[&str] = &["/bin/sleep", "600"];
 
 #[test]
+#[ignore = "this is the scheduler of other tests"]
+fn scheduler() {
+    common::pretended::serve();
+}
+
+#[test]
 fn a_job_waits_if_the_memory_is_not_there() {
     // With the numbers of this very machine. Nothing is really used. As much
     // as that never becomes free just because somebody closes a program.
@@ -572,7 +578,8 @@ fn the_most_that_a_job_has_used_is_known_after_a_crash() {
 
 #[test]
 fn earlier_runs_of_the_same_kind_give_advice() {
-    let daemon = Daemon::new("kind");
+    // One of them asks for 5 GB, which not every Mac has to spare.
+    let daemon = Daemon::pretended("kind");
     // Long enough to be measured.
     let run = |mem: &str, id: &str| {
         let options = ["--mem", mem, "--kind", "count words", "--request-id", id];
@@ -671,7 +678,7 @@ fn whoever_asks_a_command_for_help_gets_it() {
     assert_eq!(said.status.code(), Some(0));
     assert!(String::from_utf8_lossy(&said.stdout).contains("--can-stop yes|no"));
     // This one is meant for the command of the job.
-    let options = ["--mem", "1", "--gpu", "no", "--can-stop", "yes"];
+    let options = ["--mem", "0.1", "--gpu", "no", "--can-stop", "yes"];
     let job = daemon.submit(&options, &["/bin/echo", "a\nb", "--help"]);
     let said = daemon.run(&["wait", &job]);
     let said = String::from_utf8_lossy(&said.stdout).into_owned();
@@ -685,7 +692,7 @@ fn whoever_asks_a_command_for_help_gets_it() {
 fn a_job_without_output_does_not_look_like_a_fault() {
     let daemon = Daemon::new("silent");
     for (command, says) in [("true", "nothing was written"), ("echo", "")] {
-        let options = ["--mem", "1", "--gpu", "no", "--can-stop", "yes"];
+        let options = ["--mem", "0.1", "--gpu", "no", "--can-stop", "yes"];
         let job = daemon.submit(&options, &[command]);
         daemon.run(&["wait", &job]);
         let logs = daemon.run(&["logs", &job]);
