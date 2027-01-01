@@ -29,9 +29,9 @@ would be a failure. None has been found. In the three hours, the record of one o
 ## What the tests cover
 
 They have run on one Mac with Apple silicon, 64 GB and macOS 27.2, in December 2026.
-The automatic tests have passed on a rented Mac in the cloud with macOS 15 as well,
-without the four that need a real GPU or read how busy the machine is. Not covered
-yet:
+The automatic tests have passed on GitHub's Macs as well, with macOS 15 and 7 GB of
+memory, in three full runs, without the four that need a real GPU or read how busy the
+machine is. Not covered yet:
 
 - everyday work over a longer time. Real GPU jobs have run for about a quarter of an
   hour, alone and together, see [the numbers](../bench/README.md#with-real-gpu-jobs);

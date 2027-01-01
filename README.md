@@ -229,3 +229,5 @@ Measured in December 2026 on one Mac with 64 GB, with pre-release builds. The re
 ## Docs
 
 [Guide](docs/guide.md) · [Installing and removing](docs/install.md) · [Who starts, who is stopped, what is never touched](docs/how-it-decides.md) · [How it is tested](docs/testing.md)
+
+Created and maintained by [@skyve2012](https://github.com/skyve2012).

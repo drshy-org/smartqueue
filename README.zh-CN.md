@@ -229,3 +229,5 @@ log_keep = "7d"
 ## 文档（英文）
 
 [使用说明](docs/guide.md) · [安装和卸载](docs/install.md) · [谁先跑、停掉谁、绝不碰什么](docs/how-it-decides.md) · [怎么测的](docs/testing.md)
+
+由 [@skyve2012](https://github.com/skyve2012) 创建和维护。
