@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Install what is in dist/ as somebody would who has never seen it, use it, and
-remove it again. try-install.py DIST [brew] [script]
+remove it again. try-install.py DIST|--released [brew] [script]
 
 `dist/` has to be built with ADDRESS=http://127.0.0.1:8123, where this serves it.
+With `--released` it takes what has been published, from where the README says.
 Meant for a Mac that is thrown away afterwards: it refuses if there already is a
 SmartQueue. To try `script` on your own Mac, set HOME, SMARTQUEUE_HOME and
 SMARTQUEUE_LABEL (smartqueue.test.…) to others.
@@ -24,6 +25,8 @@ import threading
 PORT = 8123
 HOME = pathlib.Path.home()
 TAP = "smartqueue/try"
+REAL_TAP = "drshy-org/tap"
+REAL = "https://github.com/drshy-org/smartqueue/releases/latest/download"
 SHELLS = (".zshrc", ".zprofile", ".zshenv", ".zlogin", ".bashrc", ".bash_profile", ".profile")
 TOOLS = {"submit", "status", "list", "wait", "cancel", "retry", "logs", "machine"}
 
@@ -88,38 +91,42 @@ def use(program):
 
 
 def brew(dist):
-    """As with `brew install drshy-org/tap/smartqueue`, from a tap on this machine."""
-    run("brew", "tap-new", "--no-git", TAP)
-    tap = pathlib.Path(run("brew", "--repository", TAP).strip())
-    (tap / "Formula").mkdir(exist_ok=True)
-    shutil.copy(dist / "smartqueue.rb", tap / "Formula")
-    print(run("brew", "install", f"{TAP}/smartqueue", limit=600).strip())
-    run("brew", "test", f"{TAP}/smartqueue")
+    """As with `brew install drshy-org/tap/smartqueue`, or that itself if there is no `dist`."""
+    tap = TAP if dist else REAL_TAP
+    if dist:
+        run("brew", "tap-new", "--no-git", tap)
+        folder = pathlib.Path(run("brew", "--repository", tap).strip()) / "Formula"
+        folder.mkdir(exist_ok=True)
+        shutil.copy(dist / "smartqueue.rb", folder)
+    print(run("brew", "install", f"{tap}/smartqueue", limit=600).strip())
+    run("brew", "test", f"{tap}/smartqueue")
     program = pathlib.Path(run("brew", "--prefix").strip()) / "bin/smartqueue"
     use(program)
     check(program.exists(), "`uninstall` leaves to Homebrew what Homebrew has installed")
-    run("brew", "uninstall", f"{TAP}/smartqueue")
-    run("brew", "untap", TAP)
+    run("brew", "uninstall", f"{tap}/smartqueue")
+    run("brew", "untap", tap)
 
 
 def script(dist):
     """The one command, as the README has it."""
-    print(run("/bin/sh", "-c", f"curl -fsSL http://127.0.0.1:{PORT}/install.sh | sh").strip())
+    print(run("/bin/sh", "-c", f"curl -fsSL {f'http://127.0.0.1:{PORT}' if dist else REAL}/install.sh | sh").strip())
     program = HOME / ".local/bin/smartqueue"
     use(program)
     check(not program.exists(), "`uninstall` has removed the command as well")
 
 
 def main():
-    dist, ways = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2:] or ["brew", "script"]
+    dist = None if sys.argv[1] == "--released" else pathlib.Path(sys.argv[1]).resolve()
+    ways = sys.argv[2:] or ["brew", "script"]
     real = pathlib.Path(pwd.getpwuid(os.getuid()).pw_dir)
     test = os.environ.get("SMARTQUEUE_LABEL", "").startswith("smartqueue.test.") and "SMARTQUEUE_HOME" in os.environ
     if (real / ".smartqueue").exists() and not (test and HOME != real):
         sys.exit("there is a SmartQueue on this Mac already, so nothing was tried")
     os.environ.update(HOMEBREW_NO_AUTO_UPDATE="1", HOMEBREW_NO_ANALYTICS="1", HOMEBREW_NO_INSTALL_CLEANUP="1")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=dist)
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+    if dist:
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=dist)
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
     before = traces()
     check(not before[0], "nothing of it is here yet")
     for way in ways:

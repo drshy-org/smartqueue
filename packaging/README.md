@@ -27,4 +27,5 @@ in a repository of its own, so there both would have to be changed.
 `try-install.py` goes through all of it on a Mac that has never seen the program:
 Homebrew and the command, `setup`, a job, the tools for other programs, `uninstall`,
 and whether anything is left. The workflow `try-install` does that on the newest macOS,
-and if you say so on the oldest as well. It is started by hand.
+and if you say so on the oldest as well, or with what has been released. It is
+started by hand.

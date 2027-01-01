@@ -9,12 +9,17 @@ on:
         description: also on the oldest macOS, and what another system says
         type: boolean
         default: false
+      released:
+        description: what has been published, instead of building it
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   newest:
+    if: ${{ !inputs.released }}
     runs-on: macos-26
     timeout-minutes: 15
     steps:
@@ -30,6 +35,19 @@ jobs:
           name: dist
           path: dist/
           retention-days: 1
+
+  # As the README says it, from the real addresses.
+  released:
+    if: inputs.released
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 packaging/try-install.py --released
+      - name: launchd does not know it any more
+        run: if launchctl list | grep -i smartqueue; then exit 1; fi
 
   # The same files, on the oldest macOS that there is.
   oldest:
