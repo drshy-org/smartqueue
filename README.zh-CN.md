@@ -69,6 +69,8 @@ curl -fsSL https://github.com/drshy-org/smartqueue/releases/latest/download/inst
 ~/.local/bin/smartqueue setup
 ```
 
+也可以用 Rust 1.89 或更新的版本自己编译：`cargo install smartqueue`，然后运行 `smartqueue setup`。
+
 或者自己编译，需要 [Rust](https://rustup.rs) 1.89 或更新，以及 Xcode 命令行工具：
 
 ```sh

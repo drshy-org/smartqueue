@@ -22,6 +22,12 @@ your shell. `SMARTQUEUE_BIN` chooses another folder.
 
 Or build it yourself. For that you need [Rust](https://rustup.rs) 1.89 or later and
 the command line tools of Xcode (`xcode-select --install`), but only to build it.
+From [crates.io](https://crates.io/crates/smartqueue), into `~/.cargo/bin`:
+
+    cargo install smartqueue
+    smartqueue setup
+
+Or from the repository:
 
     git clone https://github.com/drshy-org/smartqueue
     cd smartqueue
@@ -45,7 +51,7 @@ installs no other software and needs no administrator. As long as a job runs or
 waits, the Mac does not go to sleep by itself.
 
 For a new version get it in the same way (`brew upgrade smartqueue`, the command
-above, or a new build), and run `smartqueue setup` again. Jobs that are
+above, `cargo install smartqueue`, or a new build), and run `smartqueue setup` again. Jobs that are
 running do not notice, because the scheduler has a copy of the program in its
 own folder, and a `smartqueue wait` in another window goes on with the new
 scheduler, as long as the two versions understand each other. If the new one
@@ -99,7 +105,11 @@ that it is ours and that nobody else needs it:
 - nothing runs from it, and no other scheduler was set up with it. One that was
   set up with another `HOME` is not noticed.
 
-Otherwise it stays, and `uninstall` says where it is and why.
+Otherwise it stays, and `uninstall` says where it is and why. What Homebrew or
+cargo has installed they remove themselves, so do that afterwards, with one of:
+
+    brew uninstall smartqueue
+    cargo uninstall smartqueue
 
 `--keep-logs` keeps the output of the jobs, the scheduler's own log and a list
 of the jobs with their commands (`logs/kept-jobs.jsonl`). Delete `~/.smartqueue`

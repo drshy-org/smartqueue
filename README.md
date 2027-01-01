@@ -69,6 +69,8 @@ curl -fsSL https://github.com/drshy-org/smartqueue/releases/latest/download/inst
 ~/.local/bin/smartqueue setup
 ```
 
+Or build it with Rust 1.89 or later: `cargo install smartqueue`, then `smartqueue setup`.
+
 Or build it yourself, with [Rust](https://rustup.rs) 1.89 or later and the Xcode command line tools:
 
 ```sh
