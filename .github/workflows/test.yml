@@ -13,7 +13,7 @@ env:
 jobs:
   test:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,7 +26,11 @@ jobs:
       - name: the oldest Rust that is promised
         run: cargo +1.89 build --workspace --locked
       # A Mac in the cloud has no GPU of its own.
-      - run: >
+      - name: the tests
+        timeout-minutes: 15
+        env:
+          SMARTQUEUE_TEST_LIMIT: 600
+        run: >
           cargo +stable test --workspace --locked --no-fail-fast --
           --skip a_child_reads_the_limit
           --skip the_limit_of_this_machine_makes_sense

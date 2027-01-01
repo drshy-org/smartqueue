@@ -10,6 +10,7 @@ use std::io::{self, Write};
 use std::path::PathBuf;
 use std::process::{Child, Command, Output, Stdio};
 use std::sync::Once;
+use std::sync::mpsc::channel;
 use std::time::{Duration, Instant};
 
 use serde_json::Value;
@@ -28,6 +29,11 @@ pub struct Daemon {
 /// The machine is given less time to calm down than usual, and a full disk is
 /// not what is tested here.
 pub const CONFIG: &str = "calm_before_rerun = \"5s\"\ndisk_min = 1\n";
+
+/// No command here takes half as long, not even on a slow Mac. Some of them wait
+/// for a job for as long as it takes, and if that never ends, whoever reads about
+/// it has to learn why.
+const LIMIT: Duration = Duration::from_secs(180);
 
 /// So many seconds, but as nobody else says it, not even another copy of these
 /// tests that runs at the same time.
@@ -115,7 +121,28 @@ impl Daemon {
     }
 
     pub fn run(&self, args: &[&str]) -> Output {
-        self.command().args(args).output().unwrap()
+        self.run_for(LIMIT, args)
+            .unwrap_or_else(|late| panic!("{late}"))
+    }
+
+    /// What it says, or what has become of it if that takes too long. It is ended
+    /// together with everything else when the test is over.
+    fn run_for(&self, limit: Duration, args: &[&str]) -> Result<Output, String> {
+        let mut command = self.command();
+        command.args(args).stdin(Stdio::null());
+        let command = command.stdout(Stdio::piped()).stderr(Stdio::piped());
+        let child = command.spawn().unwrap();
+        let pid = child.id() as i32;
+        let (tell, told) = channel();
+        std::thread::spawn(move || tell.send(child.wait_with_output()));
+        if let Ok(output) = told.recv_timeout(limit) {
+            return Ok(output.unwrap());
+        }
+        let what = match proc::find(pid) {
+            Some(_) => "still runs",
+            None => "has ended, but somebody else holds its output",
+        };
+        Err(format!("{args:?} (process {pid}) {what} after {limit:?}"))
     }
 
     /// Exit code and answer.
@@ -168,12 +195,17 @@ impl Daemon {
 
     /// What the scheduler says about everything, and what it has logged.
     pub fn story(&self) -> String {
-        let list = self.run(&["list", "--json"]);
+        // This may be said about a test that has failed, which must not fail twice.
+        let ask = |what| match self.run_for(Duration::from_secs(20), &[what, "--json"]) {
+            Ok(output) => String::from_utf8_lossy(&output.stdout).trim().to_owned(),
+            Err(late) => late,
+        };
         let log = fs::read_to_string(self.folder.join("log")).unwrap_or_default();
         let signals = fs::read_to_string(self.folder.join("home/logs/signals.jsonl"));
         format!(
-            "list: {}\nlog:\n{log}signals:\n{}",
-            String::from_utf8_lossy(&list.stdout),
+            "list: {}\nmachine: {}\nlog:\n{log}signals:\n{}",
+            ask("list"),
+            ask("machine"),
             signals.unwrap_or_default()
         )
     }
@@ -198,11 +230,17 @@ impl Drop for Daemon {
             // Whoever reads about the failure needs to know more than that.
             eprintln!("{}", self.story());
         }
-        let left = self.end_everything();
+        let mut left = self.end_everything();
+        if left.is_empty()
+            && let Some(process) = &mut self.process
+            && !ends_soon(process)
+        {
+            left.push(format!(
+                "the scheduler, process {}, which was not found",
+                process.id()
+            ));
+        }
         if left.is_empty() {
-            if let Some(mut process) = self.process.take() {
-                let _ = process.wait();
-            }
             let _ = fs::remove_dir_all(&self.folder);
         }
         // To panic once more would end all the other tests as well.
@@ -218,6 +256,17 @@ impl Drop for Daemon {
             "the scheduler has ended by itself: {ended:?}"
         );
     }
+}
+
+fn ends_soon(process: &mut Child) -> bool {
+    let limit = Instant::now() + Duration::from_secs(20);
+    while matches!(process.try_wait(), Ok(None)) {
+        if Instant::now() > limit {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    true
 }
 
 pub fn until(what: &str, mut done: impl FnMut() -> bool) {
